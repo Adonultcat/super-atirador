@@ -1,0 +1,47 @@
+{
+    "Player": {
+        "checkpoints": [
+            {
+                "steps": 369649,
+                "file_path": "results\\first-try\\Player\\Player-369649.onnx",
+                "reward": 0.9814999997615814,
+                "creation_time": 1796873665.7081473,
+                "auxillary_file_paths": [
+                    "results\\first-try\\Player\\Player-369649.pt"
+                ]
+            },
+            {
+                "steps": 499987,
+                "file_path": "results\\first-try\\Player\\Player-499987.onnx",
+                "reward": 0.9805024632861927,
+                "creation_time": 1796874089.4112196,
+                "auxillary_file_paths": [
+                    "results\\first-try\\Player\\Player-499987.pt"
+                ]
+            },
+            {
+                "steps": 500013,
+                "file_path": "results\\first-try\\Player\\Player-500013.onnx",
+                "reward": 0.980395317232454,
+                "creation_time": 1796874089.4585648,
+                "auxillary_file_paths": [
+                    "results\\first-try\\Player\\Player-500013.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 500013,
+            "file_path": "results\\first-try\\Player.onnx",
+            "reward": 0.980395317232454,
+            "creation_time": 1796874089.4585648,
+            "auxillary_file_paths": [
+                "results\\first-try\\Player\\Player-500013.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.2.0.dev0",
+        "torch_version": "2.5.1+cu121"
+    }
+}
