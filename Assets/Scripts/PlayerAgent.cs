@@ -2,25 +2,22 @@ using UnityEngine;
 using Unity.MLAgents;
 using Unity.MLAgents.Actuators;
 using Unity.MLAgents.Sensors;
+using Unity.MLAgents.Policies;
 using UnityEngine.InputSystem;
-using System.Collections;
-using System.Threading;
+
+public enum Team
+{
+    Blue = 0,
+    Red = 1
+}
 
 
 public class PlayerAgent : Agent
 {
-    [SerializeField] private Transform _enemy;
-    [SerializeField] private Renderer _groundRenderer;
     [SerializeField] private float _moveSpeed = 1.5f;
     [SerializeField] private float _rotationSpeed = 180f;
 
     private Renderer _renderer;
-
-    [HideInInspector] public int CurrentEpisode = 0;
-    [HideInInspector] public float CumulativeReward = 0f;
-
-    private Color _defaultGroundColor;
-    private Coroutine _flashGroundCoroutine;
 
     [Header("Bullet Variables")]
     public float bulletSpeed;
@@ -31,95 +28,35 @@ public class PlayerAgent : Agent
     public GameObject bulletPrefab;
 
     [SerializeField] private Transform _worldObjectHolder;
+    [SerializeField] private EnvController _envController;
     private float _lastTimeShoot;
+
+    [HideInInspector] 
+    public Team team;
+
+    BehaviorParameters _behaviorParameters;
+
     public override void Initialize()
     {
         Debug.Log("Initialize()");
 
         _renderer = GetComponent<Renderer>();
-        CurrentEpisode = 0;
-        CumulativeReward = 0f;
-
-        if(_groundRenderer != null)
-        {
-            _defaultGroundColor = _groundRenderer.material.color;
-        }
 
         _worldObjectHolder = transform.parent.Find("WorldObjectHolder").transform;
+        _behaviorParameters = GetComponent<BehaviorParameters>();
+        _envController = GetComponentInParent<EnvController>();
+        team = _behaviorParameters.TeamId == (int)Team.Blue ? Team.Blue : Team.Red;
     }
 
     public override void OnEpisodeBegin()
     {
         Debug.Log("OnEpisodeBegin()");
 
-        // Faz piscar o chão com cor dependendo se a reward foi positiva ou não
-        if(_groundRenderer != null && CumulativeReward != 0f)
-        {
-            Color flashColor = (CumulativeReward > 0f) ? Color.green : Color.red;
-
-            if(_flashGroundCoroutine != null)
-            {
-                StopCoroutine(_flashGroundCoroutine);
-            }
-
-            _flashGroundCoroutine = StartCoroutine(FlashGround(flashColor, 3.0f));
-        }
-
-        // Limpa balas do episódio anterior
-        foreach (Transform child in _worldObjectHolder)
-        {
-            if(child.CompareTag("Bullet"))
-            {
-                Destroy(child.gameObject);
-            }
-        }
-
-        // Incrementa contagem de episódio
-        CurrentEpisode++;
-
-        // Reinicia a recompensa acumulada do episódio
-        CumulativeReward = 0f;
-
         // Reinicia a cor do jogador
-        _renderer.material.color = new Color32(0, 171, 255, 255);
+        _renderer.material.color = team == Team.Blue ? new Color32(0, 171, 255, 255) : Color.red;
 
         // Reinicia o tempo desde o último tiro
         _lastTimeShoot = 0f;
-
-        SpawnObjects();
-    }
-
-    private IEnumerator FlashGround(Color targetColor, float duration)
-    {
-        float elapsedTime = 0f;
-
-        _groundRenderer.material.color = targetColor;
-
-        while(elapsedTime < duration)
-        {
-            elapsedTime += Time.deltaTime;
-            _groundRenderer.material.color = Color.Lerp(targetColor, _defaultGroundColor, elapsedTime / duration);
-            yield return null;
-        }
-    }
-
-    private void SpawnObjects()
-    {
-        transform.localRotation = Quaternion.identity;
-        transform.localPosition = new Vector3(0f, 0.3f, 0f);
-
-        // Randomize the direction on the Y-axis
-        float randomAngle = Random.Range(0f, 360f);
-        Vector3 randomDirection = Quaternion.Euler(0f, randomAngle, 0f) * Vector3.forward;
-
-        // Randomize distance
-        float randomDistance = Random.Range(1f, 2.5f);
-        
-        // Calculate enemy position
-        Vector3 enemyPosition = transform.localPosition + randomDirection * randomDistance;
-
-        // Apply enemy position
-        _enemy.localPosition = new Vector3(enemyPosition.x, 0.3f, enemyPosition.z);
     }
 
     public override void CollectObservations(VectorSensor sensor)
@@ -167,9 +104,7 @@ public class PlayerAgent : Agent
     {
         MoveAgent(actions.DiscreteActions);
 
-        AddReward(-2f / MaxStep);
-
-        CumulativeReward = GetCumulativeReward();
+        AddReward(-2f / _envController.MaxEnvironmentSteps);
     }
 
     public void MoveAgent(ActionSegment<int> act)
@@ -194,78 +129,11 @@ public class PlayerAgent : Agent
                 GameObject bullet = Instantiate(bulletPrefab, bulletSpawnTransform.position, bulletSpawnTransform.rotation, _worldObjectHolder);
                 bullet.GetComponent<Rigidbody>().AddForce(bullet.transform.forward * bulletSpeed, ForceMode.Impulse);
                 bullet.GetComponent<Bullet>().owner = this;
+                bullet.GetComponent<Bullet>().envController = _envController;
                 _lastTimeShoot = Time.time;
+
+                AddReward(-0.05f);
                 break;
-        }
-    }
-
-    public void OnBulletHitEnemy()
-    {
-        Debug.Log("ACERTOU o inimigo!");
-        AddReward(+1.0f);  // Grande recompensa por matar o inimigo
-        CumulativeReward = GetCumulativeReward();
-
-        EndEpisode();
-    }
-
-    public void OnBulletHitWall()
-    {   
-        // Penalidade por errar o tiro
-        AddReward(-0.05f);
-    }
-
-    private void OnTriggerEnter(Collider other)
-    {
-        if(other.gameObject.CompareTag("Enemy"))
-        {
-            KilledByEnemy();
-        }
-    }
-
-    private void KilledByEnemy()
-    {
-        AddReward(-1.0f);  // Grande penalidade por tocar no inimigo
-        CumulativeReward = GetCumulativeReward();
-
-        EndEpisode();
-    }
-
-    private void OnCollisionEnter(Collision collision)
-    {
-        // Penalidade por tocar na parede
-        if (collision.gameObject.CompareTag("Wall"))
-        {
-            AddReward(-0.5f);
-
-            // Muda cor do jogador para dor
-            if(_renderer != null)
-            {
-                _renderer.material.color = Color.yellow;
-            }
-        }
-    }
-
-    private void OnCollisionStay(Collision collision)
-    {
-        // Penalidade se continuar tocando na parede
-        if(collision.gameObject.CompareTag("Wall"))
-        {
-            AddReward(-0.01f * Time.fixedDeltaTime);
-        }
-    }
-
-    private void OnCollisionExit(Collision collision)
-    {
-        // Penalidade ao finalmente parar de tocar a parede
-        if (collision.gameObject.CompareTag("Wall"))
-        {
-            AddReward(-0.5f);
-
-            // Volta a cor do jogador ao normal
-            if (_renderer != null)
-            {
-                _renderer.material.color = new Color32(0, 171, 255, 255);
-            }
         }
     }
 }
