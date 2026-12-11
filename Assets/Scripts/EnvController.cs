@@ -16,8 +16,8 @@ public class EnvController : MonoBehaviour
     }
 
     // Times
-    private SimpleMultiAgentGroup _blueAgentGroup;
-    private SimpleMultiAgentGroup _redAgentGroup;
+    protected SimpleMultiAgentGroup _blueAgentGroup;
+    protected SimpleMultiAgentGroup _redAgentGroup;
 
     // Referências úteis
     [SerializeField] private Transform _worldObjectHolder;
@@ -65,10 +65,6 @@ public class EnvController : MonoBehaviour
         _worldObjectHolder = transform.Find("WorldObjectHolder").transform;
         _envParams = Academy.Instance.EnvironmentParameters;
         _blockingMask = LayerMask.GetMask("Wall");
-
-        // Inicializa configs
-        _randomSpawn = _envParams.GetWithDefault("random_spawn", _randomSpawnDefault ? 1f : 0f) > 0.5f;
-        _obstacleLayout = Mathf.RoundToInt(_envParams.GetWithDefault("obstacle_layout", _obstacleLayoutDefault));
 
         // Inicializa layouts
         Transform LayoutsRoot = transform.Find("ObstacleLayouts");
@@ -167,13 +163,13 @@ public class EnvController : MonoBehaviour
 
     }
 
-    private void AddBlueReward(float r)
+    protected void AddBlueReward(float r)
     {
         _blueAgentGroup.AddGroupReward(r);
         BlueCumulativeReward += r;
     }
 
-    private void AddRedReward(float r)
+    protected void AddRedReward(float r)
     {
         _redAgentGroup.AddGroupReward(r);
         RedCumulativeReward += r;
@@ -195,6 +191,10 @@ public class EnvController : MonoBehaviour
 
     public void ResetScene()
     {
+        // Inicializa configs
+        _randomSpawn = _envParams.GetWithDefault("random_spawn", _randomSpawnDefault ? 1f : 0f) > 0.5f;
+        _obstacleLayout = Mathf.RoundToInt(_envParams.GetWithDefault("obstacle_layout", _obstacleLayoutDefault));
+
         // Posiciono meu layout de obstáculos
         ResetObstacles();
         PlaceObstacles();
@@ -239,10 +239,10 @@ public class EnvController : MonoBehaviour
         {
             case -4: // Layouts fáceis
                 //Debug.Log("Está Fácil");
-                _layouts[Random.Range(0, 3)].SetActive(true);
+                _layouts[Random.Range(0, 4)].SetActive(true);
                 break;
             case -3:  // Layouts difíceis
-                _layouts[Random.Range(3, _layouts.Length)].SetActive(true);
+                _layouts[Random.Range(4, _layouts.Length)].SetActive(true);
                 break;
             case -2:  // Qualquer layout
                 _layouts[Random.Range(0, _layouts.Length)].SetActive(true);

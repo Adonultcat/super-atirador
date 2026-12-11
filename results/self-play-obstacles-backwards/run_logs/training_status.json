@@ -1,0 +1,36 @@
+{
+    "random_spawn": {
+        "lesson_num": 0
+    },
+    "obstacle_layout": {
+        "lesson_num": 0
+    },
+    "Player": {
+        "elo": 1198.6756137481782,
+        "checkpoints": [
+            {
+                "steps": 20868,
+                "file_path": "results\\self-play-obstacles-backwards\\Player\\Player-20868.onnx",
+                "reward": -1.9853996634483337,
+                "creation_time": 1796998328.0433316,
+                "auxillary_file_paths": [
+                    "results\\self-play-obstacles-backwards\\Player\\Player-20868.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 20868,
+            "file_path": "results\\self-play-obstacles-backwards\\Player.onnx",
+            "reward": -1.9853996634483337,
+            "creation_time": 1796998328.0433316,
+            "auxillary_file_paths": [
+                "results\\self-play-obstacles-backwards\\Player\\Player-20868.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.2.0.dev0",
+        "torch_version": "2.5.1+cu121"
+    }
+}

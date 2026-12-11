@@ -885,7 +885,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1068587650231540676}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5d1ed228c6a8d994389da4e56b3a2f6e, type: 3}
+  m_Script: {fileID: 11500000, guid: e0547086f61200e45857e874831a03e5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAgent
   agentParameters:
@@ -918,12 +918,12 @@ MonoBehaviour:
     NumStackedVectorObservations: 1
     m_ActionSpec:
       m_NumContinuousActions: 0
-      BranchSizes: 0400000002000000i
-    VectorActionSize: 0400000002000000i
+      BranchSizes: 0500000002000000i
+    VectorActionSize: 0500000002000000i
     VectorActionDescriptions: []
     VectorActionSpaceType: 0
     hasUpgradedBrainParametersWithActionSpec: 1
-  m_Model: {fileID: 5022602860645237092, guid: d1dde22c1ab0e3342a07a5ec7c93add2, type: 3}
+  m_Model: {fileID: 5022602860645237092, guid: 4323ac3a92a76014aae386790a7d30d5, type: 3}
   m_InferenceDevice: 0
   m_BehaviorType: 0
   m_BehaviorName: Player
@@ -1850,7 +1850,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 3513244689761324972}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a82028e3298d3c542b536fd80c1e4ee3, type: 3}
+  m_Script: {fileID: 11500000, guid: d7701bdf15e6a5445afd3cb79cead5a9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnvController
   _worldObjectHolder: {fileID: 8765489746521986323}
@@ -3490,7 +3490,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 7344415478909146097}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5d1ed228c6a8d994389da4e56b3a2f6e, type: 3}
+  m_Script: {fileID: 11500000, guid: e0547086f61200e45857e874831a03e5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAgent
   agentParameters:
@@ -3523,12 +3523,12 @@ MonoBehaviour:
     NumStackedVectorObservations: 1
     m_ActionSpec:
       m_NumContinuousActions: 0
-      BranchSizes: 0400000002000000i
-    VectorActionSize: 0400000002000000i
+      BranchSizes: 0500000002000000i
+    VectorActionSize: 0500000002000000i
     VectorActionDescriptions: []
     VectorActionSpaceType: 0
     hasUpgradedBrainParametersWithActionSpec: 1
-  m_Model: {fileID: 5022602860645237092, guid: d1dde22c1ab0e3342a07a5ec7c93add2, type: 3}
+  m_Model: {fileID: 5022602860645237092, guid: 4323ac3a92a76014aae386790a7d30d5, type: 3}
   m_InferenceDevice: 0
   m_BehaviorType: 0
   m_BehaviorName: Player

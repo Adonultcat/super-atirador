@@ -1,0 +1,72 @@
+{
+    "random_spawn": {
+        "lesson_num": 0
+    },
+    "obstacle_layout": {
+        "lesson_num": 3
+    },
+    "Player": {
+        "checkpoints": [
+            {
+                "steps": 4399851,
+                "file_path": "results\\self-play-obstacles-backwards-no-tie\\Player\\Player-4399851.onnx",
+                "reward": -0.7250746108257948,
+                "creation_time": 1797007412.892959,
+                "auxillary_file_paths": [
+                    "results\\self-play-obstacles-backwards-no-tie\\Player\\Player-4399851.pt"
+                ]
+            },
+            {
+                "steps": 4599915,
+                "file_path": "results\\self-play-obstacles-backwards-no-tie\\Player\\Player-4599915.onnx",
+                "reward": -1.0293199510624012,
+                "creation_time": 1797007680.7419271,
+                "auxillary_file_paths": [
+                    "results\\self-play-obstacles-backwards-no-tie\\Player\\Player-4599915.pt"
+                ]
+            },
+            {
+                "steps": 4799570,
+                "file_path": "results\\self-play-obstacles-backwards-no-tie\\Player\\Player-4799570.onnx",
+                "reward": -0.5619599789381027,
+                "creation_time": 1797007952.3826654,
+                "auxillary_file_paths": [
+                    "results\\self-play-obstacles-backwards-no-tie\\Player\\Player-4799570.pt"
+                ]
+            },
+            {
+                "steps": 4999787,
+                "file_path": "results\\self-play-obstacles-backwards-no-tie\\Player\\Player-4999787.onnx",
+                "reward": -0.8271606345889998,
+                "creation_time": 1797008226.8155684,
+                "auxillary_file_paths": [
+                    "results\\self-play-obstacles-backwards-no-tie\\Player\\Player-4999787.pt"
+                ]
+            },
+            {
+                "steps": 5000344,
+                "file_path": "results\\self-play-obstacles-backwards-no-tie\\Player\\Player-5000344.onnx",
+                "reward": -0.8341870756158906,
+                "creation_time": 1797008226.902565,
+                "auxillary_file_paths": [
+                    "results\\self-play-obstacles-backwards-no-tie\\Player\\Player-5000344.pt"
+                ]
+            }
+        ],
+        "elo": 1520.3606996640485,
+        "final_checkpoint": {
+            "steps": 5000344,
+            "file_path": "results\\self-play-obstacles-backwards-no-tie\\Player.onnx",
+            "reward": -0.8341870756158906,
+            "creation_time": 1797008226.902565,
+            "auxillary_file_paths": [
+                "results\\self-play-obstacles-backwards-no-tie\\Player\\Player-5000344.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.2.0.dev0",
+        "torch_version": "2.5.1+cu121"
+    }
+}

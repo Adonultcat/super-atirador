@@ -14,8 +14,8 @@ public enum Team
 
 public class PlayerAgent : Agent
 {
-    [SerializeField] private float _moveSpeed = 1.5f;
-    [SerializeField] private float _rotationSpeed = 180f;
+    [SerializeField] protected float _moveSpeed = 1.5f;
+    [SerializeField] protected float _rotationSpeed = 180f;
 
     private Renderer _renderer;
 
@@ -27,9 +27,9 @@ public class PlayerAgent : Agent
     public Transform bulletSpawnTransform;
     public GameObject bulletPrefab;
 
-    [SerializeField] private Transform _worldObjectHolder;
-    [SerializeField] private EnvController _envController;
-    private float _lastTimeShoot;
+    [SerializeField] protected Transform _worldObjectHolder;
+    [SerializeField] protected EnvController _envController;
+    protected float _lastTimeShoot;
 
     [HideInInspector] 
     public Team team;
@@ -107,7 +107,7 @@ public class PlayerAgent : Agent
         AddReward(-2f / _envController.MaxEnvironmentSteps);
     }
 
-    public void MoveAgent(ActionSegment<int> act)
+    public virtual void MoveAgent(ActionSegment<int> act)
     {
         switch(act[0])
         {
