@@ -1,0 +1,72 @@
+{
+    "random_spawn": {
+        "lesson_num": 0
+    },
+    "obstacle_layout": {
+        "lesson_num": 3
+    },
+    "Player": {
+        "checkpoints": [
+            {
+                "steps": 4399819,
+                "file_path": "results\\self-play-obstacles\\Player\\Player-4399819.onnx",
+                "reward": -0.5148224227928689,
+                "creation_time": 1796959137.6439078,
+                "auxillary_file_paths": [
+                    "results\\self-play-obstacles\\Player\\Player-4399819.pt"
+                ]
+            },
+            {
+                "steps": 4599942,
+                "file_path": "results\\self-play-obstacles\\Player\\Player-4599942.onnx",
+                "reward": -0.5348622699985739,
+                "creation_time": 1796959455.6176617,
+                "auxillary_file_paths": [
+                    "results\\self-play-obstacles\\Player\\Player-4599942.pt"
+                ]
+            },
+            {
+                "steps": 4799929,
+                "file_path": "results\\self-play-obstacles\\Player\\Player-4799929.onnx",
+                "reward": -0.5148946971289421,
+                "creation_time": 1796959789.3247676,
+                "auxillary_file_paths": [
+                    "results\\self-play-obstacles\\Player\\Player-4799929.pt"
+                ]
+            },
+            {
+                "steps": 4999763,
+                "file_path": "results\\self-play-obstacles\\Player\\Player-4999763.onnx",
+                "reward": null,
+                "creation_time": 1796960110.0746427,
+                "auxillary_file_paths": [
+                    "results\\self-play-obstacles\\Player\\Player-4999763.pt"
+                ]
+            },
+            {
+                "steps": 5000763,
+                "file_path": "results\\self-play-obstacles\\Player\\Player-5000763.onnx",
+                "reward": -2.2995998859405518,
+                "creation_time": 1796960110.1704528,
+                "auxillary_file_paths": [
+                    "results\\self-play-obstacles\\Player\\Player-5000763.pt"
+                ]
+            }
+        ],
+        "elo": 1691.4831921801974,
+        "final_checkpoint": {
+            "steps": 5000763,
+            "file_path": "results\\self-play-obstacles\\Player.onnx",
+            "reward": -2.2995998859405518,
+            "creation_time": 1796960110.1704528,
+            "auxillary_file_paths": [
+                "results\\self-play-obstacles\\Player\\Player-5000763.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.2.0.dev0",
+        "torch_version": "2.5.1+cu121"
+    }
+}

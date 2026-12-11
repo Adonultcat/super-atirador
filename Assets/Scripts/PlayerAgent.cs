@@ -38,7 +38,7 @@ public class PlayerAgent : Agent
 
     public override void Initialize()
     {
-        Debug.Log("Initialize()");
+        //Debug.Log("Initialize()");
 
         _renderer = GetComponent<Renderer>();
 
@@ -50,7 +50,7 @@ public class PlayerAgent : Agent
 
     public override void OnEpisodeBegin()
     {
-        Debug.Log("OnEpisodeBegin()");
+        //Debug.Log("OnEpisodeBegin()");
 
         // Reinicia a cor do jogador
         _renderer.material.color = team == Team.Blue ? new Color32(0, 171, 255, 255) : Color.red;

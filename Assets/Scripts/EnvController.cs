@@ -15,13 +15,15 @@ public class EnvController : MonoBehaviour
         [HideInInspector] public Rigidbody Rb;
     }
 
-
+    // Times
     private SimpleMultiAgentGroup _blueAgentGroup;
     private SimpleMultiAgentGroup _redAgentGroup;
 
+    // Referências úteis
     [SerializeField] private Transform _worldObjectHolder;
     [SerializeField] private Renderer _groundRenderer;
 
+    // Variáveis estatísticas para GUI
     [HideInInspector] public int CurrentEpisode = 0;
     [HideInInspector] public float BlueCumulativeReward = 0f;
     [HideInInspector] public float RedCumulativeReward = 0f;
@@ -36,17 +38,47 @@ public class EnvController : MonoBehaviour
     [Tooltip("Max Environment Steps")] public int MaxEnvironmentSteps = 25000;
 
     // Timer do environment
-    public int ResetTimer;
+    [HideInInspector] public int ResetTimer;
 
     // Configs do chão
     private Color _defaultGroundColor;
     private Coroutine _flashGroundCoroutine;
 
+    // Variáveis de config do environment
+    [Header("Defaults (usados quando não há treino rodando) - Configs de criação de mapa")]
+    [SerializeField] private bool _randomSpawnDefault = true; // Se o spawn dos players é aleatório
+    private bool _randomSpawn;
+    [SerializeField] private int _obstacleLayoutDefault = -1; // Layout de obstáculos (-1 = Randomizados, 0 = Sem, 1,2,... = Layouts fixos)
+    private int _obstacleLayout;
+    [SerializeField] private int _maxSpawnTries = 30;
+    [SerializeField] private LayerMask _blockingMask;           // layers Wall + Obstacle (NÃO o chão)
+    private GameObject[] _layouts;
+
+    private EnvironmentParameters _envParams;
+
+
+
 
     private void Start()
     {
-        // Inicializa referência útil
+        // Inicializa referências
         _worldObjectHolder = transform.Find("WorldObjectHolder").transform;
+        _envParams = Academy.Instance.EnvironmentParameters;
+        _blockingMask = LayerMask.GetMask("Wall");
+
+        // Inicializa configs
+        _randomSpawn = _envParams.GetWithDefault("random_spawn", _randomSpawnDefault ? 1f : 0f) > 0.5f;
+        _obstacleLayout = Mathf.RoundToInt(_envParams.GetWithDefault("obstacle_layout", _obstacleLayoutDefault));
+
+        // Inicializa layouts
+        Transform LayoutsRoot = transform.Find("ObstacleLayouts");
+        _layouts = new GameObject[LayoutsRoot.childCount];
+        for(int i=0;i<LayoutsRoot.childCount;i++)
+        {
+            _layouts[i] = LayoutsRoot.Find("Layout" + i).gameObject;
+            _layouts[i].SetActive(false);
+        }
+
 
         // Inicializa times
         _blueAgentGroup = new SimpleMultiAgentGroup();
@@ -163,15 +195,28 @@ public class EnvController : MonoBehaviour
 
     public void ResetScene()
     {
+        // Posiciono meu layout de obstáculos
+        ResetObstacles();
+        PlaceObstacles();
+        Physics.SyncTransforms();
+
         // Reseto a posição dos agentes
         foreach (var item in AgentsList)
         {
-            var randomOffset = new Vector3(Random.Range(-2f, 2f), 0f, Random.Range(-2f, 2f));
-            var randomYaw = Quaternion.Euler(0f, Random.Range(-30f, 30f), 0f);
-            item.Agent.transform.localPosition = item.StartingPos + randomOffset;
-            item.Agent.transform.localRotation = item.StartingRot * randomYaw;
+            if (_randomSpawn)
+            {
+                var randomPos = FindFreeSpawn(item); 
+                var randomYaw = Quaternion.Euler(0f, Random.Range(-30f, 30f), 0f);
+                item.Agent.transform.localPosition = randomPos;
+                item.Agent.transform.localRotation = item.StartingRot * randomYaw;
+            }
+            else
+            {
+                item.Agent.transform.localPosition = item.StartingPos;
+                item.Agent.transform.localRotation = item.StartingRot;
+            }
 
-            item.Rb.linearVelocity = Vector3.zero;
+                item.Rb.linearVelocity = Vector3.zero;
             item.Rb.angularVelocity = Vector3.zero;
         }
 
@@ -188,6 +233,53 @@ public class EnvController : MonoBehaviour
         // Reseto o timer
         ResetTimer = 0;
     }
+    private void PlaceObstacles()
+    {
+        switch(_obstacleLayout)
+        {
+            case -4: // Layouts fáceis
+                //Debug.Log("Está Fácil");
+                _layouts[Random.Range(0, 3)].SetActive(true);
+                break;
+            case -3:  // Layouts difíceis
+                _layouts[Random.Range(3, _layouts.Length)].SetActive(true);
+                break;
+            case -2:  // Qualquer layout
+                _layouts[Random.Range(0, _layouts.Length)].SetActive(true);
+                break;
+            case -1:
+                break;
+            default:
+                _layouts[_obstacleLayout].SetActive(true);
+                break;
+        }
+    }
 
+    private void ResetObstacles()
+    {
+        for(int i=0;i<_layouts.Length;i++)
+        {
+            _layouts[i].SetActive(false);
+        }
+    }
 
+    private Vector3 FindFreeSpawn(PlayerInfo item)
+    {
+        for(int i=0;i<_maxSpawnTries;i++)
+        {
+            // Azul na metade de z negativo, vermelho na de z positivo
+            float minZ = item.Agent.team == Team.Blue ? -4f : 1f;
+            float maxZ = item.Agent.team == Team.Blue ? -1f : 4f;
+
+            var localRandomPos = new Vector3(Random.Range(-4f, 4f), item.StartingPos.y, Random.Range(minZ, maxZ));
+            var globalRandomPos = transform.TransformPoint(localRandomPos);
+
+            // Verifica se teve colisão antes de posicionar
+            if (!Physics.CheckBox(globalRandomPos, new Vector3(0.5f, 0.5f, 0.5f) * 1.1f, Quaternion.identity, _blockingMask)) 
+                return localRandomPos;
+        }
+
+        // Fallback
+        return item.StartingPos;
+    }
 }
